@@ -1,0 +1,37 @@
+<h2>Search Results for "{{query}}" </h2>
+
+{% if db_results %}
+      <ul>
+          {% for recipe in db_results %}
+          <li>
+                <h3> {{ recipe.name}} </h3>
+                <p><strong>Ingredients :</strong> {{recipe.ingredients}} </p>
+                <p><strong>Instructions </strong> {{recipe.instructions}} </p>
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p>No recipes found for "{{query}}" </p>
+{% endif %}
+
+
+
+<!-- External API Results -->
+
+{% if api_results %}
+  <h3>More Recipes Online:</h3>
+  <div class="api-recipes">
+  <ul>
+    {% for recipe in api_results %}
+      <li>
+        <h4>{{ recipe.title }}</h4>
+        <p><strong>Category : </strong> {{recipe.category}} </p>
+        <img src="{{recipe.image}}" alt="{{recipe.title}}" width="200">
+        <a href="{{recipe.sourceUrl}}" target="_blank" class="recipe-link">
+          View Full Recipe
+        </a>
+      </li>
+    {% endfor %}
+     </div>
+  </ul>
+{% endif %}
